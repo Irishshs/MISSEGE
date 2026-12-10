@@ -8,6 +8,14 @@ html, body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+    
+}
+html.no-scroll{
+    overflow: hidden;
+}
+
+body.no-scroll{
+    overflow: hidden;
 }
 
 body {
@@ -37,6 +45,10 @@ body {
     transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
 }
 
+#login-overlay.rolled-up {
+    transform: translateY(-100%);
+}
+
 .login-content {
     text-align: center;
     font-family: sans-serif;
@@ -58,6 +70,89 @@ body {
     cursor: pointer;
 }
 
+/* 2nd login page passkeyyy Learn what the hell happened here*/ 
+:root {
+    --pink-deep: #C2415D;
+    --pink-soft: #FFE4EC;
+    --pink-press: #FFB3C6;
+    --cream: #FFF8F3;
+    --key-size: clamp(3rem, 12vw, 4.5rem);
+    --key-gap: 0.6rem;
+}
+
+#passkey {
+    font-family: 'Fredoka', sans-serif;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+#passkey .keys{
+    margin: 0;
+    padding: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: var(--pink-soft);
+    color: var(--pink-deep);
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 0 var(--pink-press);
+    cursor: pointer;
+}
+
+#passkey .keys:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--pink-press);
+}
+
+#passkey .keys[data-key="enter"] {
+    font-size: 0.9rem;
+}
+
+.no_show {
+    display: none;
+}
+#d_passk {
+    width: calc(var(--key-size) * 4 + var(--key-gap) * 3);
+    min-height: 3.5rem;
+    margin: 1rem auto;
+    background-color: var(--cream);
+    border: 3px solid white;
+    border-radius: 1rem;
+    color: var(--pink-deep);
+    font-size: 1.8rem;
+    letter-spacing: 0.4rem;
+}
+#keypad {
+    display: grid;
+    grid-template-columns: repeat(4, var(--key-size));
+    justify-content: center;
+    gap: var(--key-gap);
+}
+
+#blank {
+    visibility: hidden;
+}
+
+/* Falling Flowers heree*/
+#fall_flower {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+    pointer-events: none;
+}
+.flower{
+    position: absolute;
+    top: -10px;
+    animation-name: fall_flow;
+    animation-duration: 6s;
+    animation-timing-function: linear;
+}
 
 /* The first page */
 .first {
@@ -119,6 +214,8 @@ body {
     width: 100%;
     min-height: 100dvh;
     padding: 2em 0;
+    position: relative;
+    z-index: 999;
 }   
 
 /* Message here */
@@ -211,29 +308,7 @@ body {
     opacity: 0;
 }
 
-#login-overlay.rolled-up {
-    transform: translateY(-100%);
-}
-
-@keyframes fall {
-    0% {
-    top: -40px;
-    opacity: 0.9;
-    }
-    100% {
-        top: 105vh; /* Drop slightly past the bottom of the screen */
-        opacity: 0.2;
-    }
-}
-
-@keyframes sway {
-    0% {
-    transform: translateX(0px) rotate(0deg);
-    }
-    50% {
-    transform: translateX(25px) rotate(180deg);
-    }
-    100% {
-    transform: translateX(-25px) rotate(360deg);
-    }
+@keyframes fall_flow {
+    from {transform: translateY(0vh);}
+    to {transform: translateY(105vh);}
 }

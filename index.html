@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-scroll">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,11 +12,11 @@
 
     <title>I hope you know</title>
 </head>
-<body>
+<body class="no-scroll">
     
 
     <div id="login-overlay">
-        <div class="login-content">
+        <div class="login-content" id="name-screen">
             <h1>Hello!! What is your name?</h1>
             <form id="login-form">
                 <input type="text" id="username" placeholder="Enter your name please" required>
@@ -25,7 +25,32 @@
                 </button>
             </form>
         </div>
+        <div class="no_show login-content" id="passkey">
+            <h1 id="pl">Please enter the pass key</h1>
+            <p id="hint">Hint: It's a 7 digit password 😘</p>
+            <div id="d_passk"></div>
+            <div id="keypad">
+                <button type="button" data-key="7" class="keys">7</button>
+                <button type="button" data-key="8" class="keys">8</button>
+                <button type="button" data-key="9" class="keys">9</button>
+                <button type="button" data-key="x" class="keys">x</button>
+                <button type="button" data-key="4" class="keys">4</button>
+                <button type="button" data-key="5" class="keys">5</button>
+                <button type="button" data-key="6" class="keys">6</button>
+                <div class="blank"></div>
+                <button type="button" data-key="1" class="keys">1</button>
+                <button type="button" data-key="2" class="keys">2</button>
+                <button type="button" data-key="3" class="keys">3</button>
+                <button type="button" data-key="enter" class="keys">enter</button>
+                <div class="blank"></div>
+                <button type="button" data-key="0" class="keys">0</button>
+                <div class="blank"></div>
+                <div class="blank"></div>
+            </div>
+        </div>
     </div>
+
+    <div id="fall_flower"></div>
 
     <section class="first">
         <div class="container">
@@ -58,13 +83,13 @@
     <section class="second">
         <div class="msg">
             
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Repellat in labore quasi cumque impedit sed, deserunt, assumenda eveniet ad similique voluptates praesentium reiciendis. Error eos cum nam minus, necessitatibus quos!
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Repellat in labore quasi cumque impedit sed, deserunt, assumenda eveniet ad similique voluptates praesentium reiciendis. Error eos cum nam minus, necessitatibus quos!
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi sit sed explicabo asperiores. Velit dolor soluta, accusamus cupiditate molestias ex vitae officiis consequuntur reprehenderit fugit? Illo neque eos voluptas vero?
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illum veniam commodi doloremque. Consequatur non sint cumque ipsa. Numquam quae quas reiciendis vero ut ipsum minus neque, tempora consequatur porro ex.
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio sapiente repellat, vitae, necessitatibus excepturi soluta obcaecati possimus laborum debitis at dolorum ullam illo. Cum aliquid, placeat modi perferendis id ad?
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem eaque, quae accusamus quia rerum voluptate laudantium nam nulla ducimus impedit temporibus sapiente, quasi, maiores iste aliquid tenetur animi ipsam sunt.
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta quod vero culpa autem adipisci, amet iusto blanditiis ducimus, distinctio a aperiam voluptatum. Sequi quae placeat aut ipsum amet facere maiores!
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis quidem iusto at accusantium aliquam minus et, reiciendis similique veritatis omnis sunt ipsum quae perferendis cumque nesciunt illum ipsam quis laborum.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis quidem iusto at accusantium aliquam minus et, reiciendis similique veritatis omnis sunt ipsum quae perferendis cumque nesciunt illum ipsam quis laborum.</p>
             
         </div>
     </section>
