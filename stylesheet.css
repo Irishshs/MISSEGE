@@ -10,6 +10,7 @@ html, body {
     overflow-x: hidden;
     
 }
+
 html.no-scroll{
     overflow: hidden;
 }
@@ -24,7 +25,6 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 }
-
 
 /* Login Pageee*/
 #login-overlay {
@@ -222,12 +222,15 @@ body {
 
 .msg {
     border-radius: 40px;
-    width: 80%;
+    width: 75%;
+    max-width: 55rem;
     min-height: 100dvh;
     background-color: rgba(241, 140, 179, 0.301);
 
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
 
     font-family: 'Patrick hand', 'Shantell Sans', cursive;
     font-size: 30px;
@@ -242,6 +245,25 @@ body {
     padding: clamp(1.25rem, 4vw, 2.5rem);
     line-height: 1.6;
     overflow-wrap: break-word;
+}
+
+.msg p {
+    margin-bottom: 1.2em;
+}
+
+.censor{
+    color: transparent;
+    cursor: pointer;
+    border-radius:8px;
+    background-color: #C2415D; 
+    padding: 0 0.3em;
+    box-decoration-break: clone;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.appeared{
+    background-color: rgba(241, 140, 179, 0.301);
+    color: black;
 }
 
 /* Animations here */

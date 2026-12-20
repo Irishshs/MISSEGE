@@ -12,6 +12,14 @@ let digits = "";
 const CODE = "5201314";
 const nameScreen = document.getElementById('name-screen');
 const passkey = document.getElementById('passkey');
+const censor = document.querySelectorAll('.censor');
+
+censor.forEach(function(censors){
+  censors.addEventListener('click', function(){
+    censors.classList.toggle('appeared');
+  });
+});
+
 
 function unlock(){
   loginOverlay.classList.add('fade-content');
@@ -33,7 +41,7 @@ function unlock(){
 keys.forEach(function(key){
   key.addEventListener('click', function(){
     const value = key.dataset.key;
-
+    
     if (value === "x"){
       digits = digits.slice(0, -1);
     } else if (value === "enter"){
@@ -80,8 +88,13 @@ loginForm.addEventListener('submit', function(e) {
 
   const typed = usernameInput.value.trim();
   const lower = typed.toLowerCase();
+  const right = lower.split(" ");
 
-  if (ans.includes(lower)){
+  const check = right.some(function(w){
+    return ans.includes(w);
+  });
+
+  if (check){
     alert(`Haii ${typed}`);
     nameScreen.classList.add('no_show');
     passkey.classList.remove('no_show');
