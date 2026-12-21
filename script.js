@@ -22,6 +22,7 @@ censor.forEach(function(censors){
 
 
 function unlock(){
+  document.body.classList.add('unlocked');
   loginOverlay.classList.add('fade-content');
 
   setTimeout(() => {

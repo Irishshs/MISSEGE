@@ -26,6 +26,11 @@ body {
     background-size: cover;
 }
 
+body:not(.unlocked) .first,
+body:not(.unlocked) .second {
+    visibility: hidden;
+}
+
 /* Login Pageee*/
 #login-overlay {
     height: 100vh;
